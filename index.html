@@ -1,134 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Car Price Predictor</title>
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link href="index.css" rel="stylesheet">
-    <script src='https://kit.fontawesome.com/a076d05399.js'></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Price Predictor</title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link href="index.css" rel="stylesheet">
 </head>
-
 <body>
-    <header>
-        <li>
-            <h2>Car Price Predictor
-                <hr>
-                </h3>
-        </li>
-        <div class="nav-links" id="navLinks">
-            <i class="fa fa-times" onclick="hideMenu()" id="hid"></i>
-            <li>
-                <ul>
-                    <a href="index.html">Home</a>
-                </ul>
-                <ul>
-                    <a href="ab.html">About</a>
-                </ul>
-                <ul>
-                    <a href="contact.html">Contact</a>
-                </ul>
+<header>
+  <a class="logo" href="index.html">Car Price Predictor</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <nav id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="ab.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="sevices.html">Services</a>
+    <a href="comment.html">Blogs</a>
+  </nav>
+</header>
 
-                <ul>
-                    <a href="sevices.html">Services</a>
-                </ul>
-                <ul>
-                    <a href="comment.html">Blogs</a>
-                </ul>
+<main class="hero">
+  <img class="slide active" src="pexels-photo-733745 (1).jpeg" alt="Car">
+  <img class="slide" src="carji.jpg" alt="Car">
+  <img class="slide" src="car4.jpg" alt="Car">
+  <img class="slide" src="hi.jpg" alt="Car">
+  <div class="hero-content">
+    <h1>Check Value Of Your Car Here</h1>
+    <p>Get an estimated price in a few seconds.</p>
+    <a class="hero-btn" href="form.html">Value Check</a>
+  </div>
+</main>
 
+<footer>
+  <h2>Car Price Predictor</h2>
+  <p>24x7 Support | Privacy Policy | Terms & Conditions</p>
+  <p>All rights reserved © 2026 Car Price Predictor</p>
+</footer>
 
-            </li>
-        </div>
-        <i class="fa fa-bars" onclick="showMenu()" id="sho"></i>
-    </header>
-    <div class="slideshow-container">
-        <div class="slider"><img src="pexels-photo-733745 (1).jpeg" alt="" width="1366px" height="579px" id="slideImg">
-
-
-            <div class="link">
-                <h2>Check Value Of Your Car Here</h2>
-                <a href="form.html"
-                    class="hero-btn">Value
-                    Check</a>
-            </div>
-        </div>
-        <div class="slider"><img src="carji.jpg" alt=""
-                width="1366px" height="579px" id="slideImg">
-
-
-            <div class="link">
-                <h2>Check Value Of Your Car Here</h2>
-                <a href="form.html"
-                    class="hero-btn">Value
-                    Check</a>
-            </div>
-
-        </div>
-        <div class="slider"><img src="car4.jpg" alt="" width="1366px" height="579px" id="slideImg">
-
-
-            <div class="link">
-                <h2>Check Value Of Your Car Here</h2>
-                <a href="form.html"
-                    class="hero-btn">Value
-                    Check</a>
-            </div>
-        </div>
-        <div class="slider"><img src="hi.jpg" alt="" width="1366px" height="579px" id="slideImg">
-
-
-            <div class="link">
-                <h2>Check Value Of Your Car Here</h2>
-                <a href="form.html"
-                    class="hero-btn">Value
-                    Check</a>
-            </div>
-
-        </div>
-    </div>
-
-    <footer>
-        <div class="name">
-            <h2>Car Price Predictor
-                <hr>
-            </h2>
-        </div>
-        <div class="term">24x7 Support&ensp;&ensp;|&ensp;&ensp;Privacy Policy&ensp;&ensp;|&ensp;&ensp; Terms
-            &
-            Conditions</div>
-        <div class="copy">
-
-            All rights reserved &copy;2023 Car Price Prediction
-        </div>
-
-    </footer>
-    <script>
-        let slideIndex = 0;
-        showSlides();
-
-        function showSlides() {
-            let i;
-            let slides = document.getElementsByClassName("slider");
-            for (i = 0; i < slides.length; i++) {
-                slides[i].style.display = "none";
-            }
-            slideIndex++;
-            if (slideIndex > slides.length) { slideIndex = 1 }
-            slides[slideIndex - 1].style.display = "block";
-            setTimeout(showSlides, 4000); // Change image every 2 seconds
-        }
-
-        var navLinks = document.getElementById("navLinks");
-        function showMenu() {
-            navLinks.style.left = "0";
-        }
-        var navLinks = document.getElementById("navLinks");
-        function hideMenu() {
-            navLinks.style.left = "-200px";
-        }
-    </script>
+<script>
+const slides=document.querySelectorAll('.slide');
+let i=0;
+setInterval(()=>{slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active');},4000);
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+</script>
 </body>
-
 </html>
