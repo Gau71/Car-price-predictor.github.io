@@ -256,3 +256,11 @@ ul a{
     color: white;
 }
 }
+/* Small design polish: same pics and same layout */
+header{box-shadow:0 4px 18px rgba(0,0,0,.08);position:sticky;top:0;z-index:20}
+.slider img{filter:brightness(.72) saturate(1.08)}
+.link h2{text-shadow:0 5px 22px rgba(0,0,0,.65);letter-spacing:.3px}
+.hero-btn{background:rgba(2,132,199,.92);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(0,0,0,.25);font-weight:700}
+.hero-btn:hover{background:#0369a1;color:#fff;border-color:#fff;transform:translateY(-2px)}
+footer{background:#f8fafc}
+.copy{border-radius:10px 10px 0 0}

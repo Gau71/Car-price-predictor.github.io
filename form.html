@@ -48,49 +48,46 @@
         <div class="section">
 
 <h2 class="det"> Enter Car Details</h2>
-            <form>
-                <label for="make"></label>
+            <form id="priceForm">
+                <label for="Brands"></label>
                 <select id="Brands" name="Brands" required>
                     <option value="">Company</option>
-                    <option value="new">Mahindra</option>
-                    <option value="used">Tata</option>
+                    <option value="900000">Maruti Suzuki</option>
+                    <option value="1100000">Hyundai</option>
+                    <option value="1200000">Tata</option>
+                    <option value="1500000">Mahindra</option>
+                    <option value="1800000">Toyota</option>
                 </select>
 
-                <label for="model"></label>
-                <select id="cae" name="car" required>
-                    <option value="">Car Name</option>
-                    <option value="new">Scorpio</option>
-                    <option value="used">Kwai</option>
-                </select>
                 <label for="year"></label>
-                <select id="year" name="year" required>
-                    <option value="">Year</option>
-                    <option value="new">2020</option>
-                    <option value="used">2021</option>
+                <input id="year" name="year" type="number" min="2005" max="2026" placeholder="Year" required>
+
+                <label for="km"></label>
+                <input id="km" name="km" type="number" min="0" placeholder="KM Driven" required>
+
+                <label for="fuel"></label>
+                <select id="fuel" name="fuel" required>
+                    <option value="0">Petrol</option>
+                    <option value="50000">Diesel</option>
+                    <option value="-30000">CNG</option>
+                </select>
+
+                <label for="transmission"></label>
+                <select id="transmission" name="transmission" required>
+                    <option value="0">Manual</option>
+                    <option value="80000">Automatic</option>
                 </select>
 
                 <label for="old"></label>
                 <select id="old" name="old" required>
-                    <option value="">Owernship</option>
-                    <option value="new">1st</option>
-                    <option value="used">2nd</option>
-                </select>
-
-                <label for="miles"></label>
-                <select id="miles" name="miles" required>
-                    <option value="">Miles</option>
-                    <option value="new">10-15 kmpl</option>
-                    <option value="used">15-20 kmpl</option>
-                </select>
-
-                <label for="condition"></label>
-                <select id="condition" name="condition" required>
-                    <option value="">Condition</option>
-                    <option value="new">Not Damaged</option>
-                    <option value="used">Damaged</option>
+                    <option value="">Ownership</option>
+                    <option value="1">1st</option>
+                    <option value="2">2nd</option>
+                    <option value="3">3rd</option>
                 </select>
 
                 <input type="submit" value="Get Price">
+                <div id="result" style="margin-top:15px;font-size:22px;font-weight:bold;color:white;text-align:center"></div>
             </form>
         </div>
     </div>
@@ -133,6 +130,20 @@
         function hideMenu() {
             navLinks.style.left = "-200px";
         }
+    </script>
+<script>
+        document.getElementById('priceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const base = Number(document.getElementById('Brands').value);
+            const year = Number(document.getElementById('year').value);
+            const km = Number(document.getElementById('km').value);
+            const fuel = Number(document.getElementById('fuel').value);
+            const transmission = Number(document.getElementById('transmission').value);
+            const owner = Number(document.getElementById('old').value);
+            let price = base - Math.max(0, 2026 - year) * 55000 - km * 2.2 + fuel + transmission - (owner - 1) * 35000;
+            price = Math.max(price, 70000);
+            document.getElementById('result').textContent = 'Estimated Price: ₹' + Math.round(price).toLocaleString('en-IN');
+        });
     </script>
 </body>
 

@@ -331,3 +331,8 @@ ul a{
     color: white;
 }
 }
+/* Small design polish */
+.section{backdrop-filter:blur(3px)}
+.section select,.section input{border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.section input[type="submit"]{background:#0284c7;color:#fff;border:0;font-weight:700;cursor:pointer}
+.section input[type="submit"]:hover{background:#0369a1}
