@@ -343,3 +343,10 @@ ul a{
 
 }
 }
+
+/* Full responsive layer */
+img,video,iframe{max-width:100%;height:auto}
+body{overflow-x:hidden}
+@media(max-width:900px){header,footer,.container,.section,.card{max-width:100%}}
+@media(max-width:700px){body{font-size:16px}h1{font-size:30px}h2{font-size:24px}header,footer{padding-left:16px;padding-right:16px}nav,.nav-links{flex-wrap:wrap}input,select,textarea,button{max-width:100%}}
+@media(max-width:420px){h1{font-size:26px}h2{font-size:21px}}
