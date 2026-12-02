@@ -41,6 +41,12 @@ nav a.active{color:#0284c7;font-weight:700}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0284c7;outline-offset:2px}
 
 /* Logo line */
-@keyframes lineGrow{from{width:0}to{width:min(190px,55vw)}}
-.logo::after{content:"";display:block;height:4px;background:gray;border-radius:50%;margin-top:5px;animation:lineGrow .8s ease both}
+@keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.logo::after{content:"";display:block;width:min(190px,55vw);height:5px;background:#444;border-radius:50%;margin-top:5px;transform-origin:left center;animation:lineGrow .8s ease both}
 @media(prefers-reduced-motion:reduce){.logo::after{animation:none;width:min(190px,55vw)}}
+
+/* Mobile input fix */
+@media(max-width:700px){input,select{min-height:52px}}
+
+/* Mobile polish */
+@media(max-width:700px){nav a{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px}button[type=submit]{width:100%;min-height:52px}.result{word-break:break-word}}
