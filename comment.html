@@ -53,8 +53,7 @@
 
 	<div class="comment-form">
 		<h4>Leave a Comment</h4>
-		<form action="https://formspree.io/f/mppdvanp" method="POST">
-			<input type="hidden" name="_subject" value="Car Price Predictor Comment">
+		<form id="commentForm">
 			<label for="name">Name:</label>
 			<input type="text" id="name" name="name" required>
 			
@@ -91,6 +90,47 @@
         function hideMenu() {
             navLinks.classList.remove("open"); document.getElementById("sho").setAttribute("aria-expanded", "false");
         }
+    </script>
+
+    <script>
+        (function () {
+            var form = document.getElementById("commentForm");
+            var firstBox = document.querySelector(".comment-box, .comment-box1");
+            function makeComment(name, text) {
+                var box = document.createElement("div");
+                box.className = "comment-box";
+                var h = document.createElement("h4"); h.textContent = name;
+                var meta = document.createElement("p");
+                var span = document.createElement("span"); span.textContent = "Commented on:";
+                meta.appendChild(span); meta.appendChild(document.createTextNode(" 5 Predictions for Car Prices in 2023"));
+                var body = document.createElement("p"); body.textContent = text;
+                box.appendChild(h); box.appendChild(meta); box.appendChild(body);
+                return box;
+            }
+            function addComment(name, text) {
+                var box = makeComment(name, text);
+                firstBox.parentNode.insertBefore(box, firstBox);
+                firstBox = box;
+            }
+            try {
+                var saved = JSON.parse(localStorage.getItem("carComments") || "[]");
+                saved.slice().reverse().forEach(function (c) { addComment(c.name, c.text); });
+            } catch (e) {}
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                var name = document.getElementById("name").value.trim();
+                var text = document.getElementById("comment").value.trim();
+                if (!name || !text) return;
+                addComment(name, text);
+                try {
+                    var saved = JSON.parse(localStorage.getItem("carComments") || "[]");
+                    saved.unshift({ name: name, text: text });
+                    localStorage.setItem("carComments", JSON.stringify(saved));
+                } catch (err) {}
+                form.reset();
+                firstBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+        })();
     </script>
 </body>
 </html>

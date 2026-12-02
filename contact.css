@@ -16,7 +16,7 @@ hr{width:min(190px,55vw);border:2px solid gray;border-radius:50%;margin:5px 0 0}
 .container{width:100%;margin:0;padding:clamp(24px,4vw,40px) clamp(18px,3vw,32px);text-align:center;color:#fff;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.5);border-radius:24px}
 h1{font-size:clamp(24px,3vw,32px);margin:0 0 18px;text-transform:uppercase;line-height:1.2}
 .container form{display:grid;gap:12px}
-input[type=text],textarea{width:100%;padding:14px 18px;border:1px solid #ccc;border-radius:28px;margin:0;resize:vertical;background:#000;color:#fff;font-size:16px;font-family:Arial,sans-serif}
+input[type=text],input[type=email],textarea{width:100%;padding:14px 18px;border:1px solid #ccc;border-radius:28px;margin:0;resize:vertical;background:#000;color:#fff;font-size:16px;font-family:Arial,sans-serif}
 textarea{min-height:120px;border-radius:20px}
 input[type=submit]{background:#fff;color:#000;padding:11px 22px;border:0;border-radius:28px;cursor:pointer;font-size:15px;font-weight:700;margin:4px auto 0;min-width:140px;min-height:44px}
 input[type=submit]:hover{transform:scale(1.04)}
@@ -49,7 +49,7 @@ footer{padding:26px 0 0;text-align:center;background:#fff}
   .logo h2,header h2{font-size:20px}
   hr{width:150px}
   .container{border-radius:18px}
-  input[type=text],textarea{padding:13px 16px}
+  input[type=text],input[type=email],textarea{padding:13px 16px}
 }
 
 .social-icons a{color:#fff;border:1px solid #fff;border-radius:999px;padding:8px 12px;text-decoration:none;font-size:14px;line-height:1.2}
@@ -71,8 +71,8 @@ footer{animation:fadeIn .7s ease both}
 
 .container{animation:fadeUp .7s ease both}
 #para{animation:fadeUp .7s ease .15s both}
-input[type=text],textarea{transition:border-color .25s ease,box-shadow .25s ease}
-input[type=text]:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+input[type=text],input[type=email],textarea{transition:border-color .25s ease,box-shadow .25s ease}
+input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 input[type=submit]{transition:transform .25s ease,background .25s ease}
 .contact-links a{transition:background .25s ease,color .25s ease,transform .25s ease}
 .contact-links a:hover{transform:translateY(-3px)}

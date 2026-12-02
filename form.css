@@ -39,3 +39,8 @@ nav a:hover{transform:translateY(-2px)}
 /* Polish layer */
 nav a.active{color:#0284c7;font-weight:700}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0284c7;outline-offset:2px}
+
+/* Logo line */
+@keyframes lineGrow{from{width:0}to{width:min(190px,55vw)}}
+.logo::after{content:"";display:block;height:4px;background:gray;border-radius:50%;margin-top:5px;animation:lineGrow .8s ease both}
+@media(prefers-reduced-motion:reduce){.logo::after{animation:none;width:min(190px,55vw)}}
