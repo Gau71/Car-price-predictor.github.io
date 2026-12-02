@@ -46,3 +46,21 @@ footer{padding:26px 0 0;text-align:center;background:#fff}
   section{border-radius:18px}
   #section1 img{border-radius:14px}
 }
+
+/* Animation layer */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+header{animation:fadeIn .5s ease both}
+footer{animation:fadeIn .7s ease both}
+.nav-links a{transition:background .25s ease,color .25s ease,transform .25s ease}
+.nav-links a:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.im{animation:fadeUp .7s ease both}
+.im:nth-child(2){animation-delay:.12s}
+.im:nth-child(3){animation-delay:.24s}
+section{transition:transform .3s ease,background .3s ease,color .3s ease,box-shadow .3s ease}
+section:hover{transform:translateY(-5px)}
+#section1{overflow:hidden;border-radius:18px}
+#section1 img{transition:transform .5s ease}
+#section1:hover img{transform:scale(1.05)}

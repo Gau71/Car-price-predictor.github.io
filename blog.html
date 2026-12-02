@@ -68,6 +68,12 @@
 		h2{font-size:clamp(20px,5vw,24px);line-height:1.3}
 		article,section{padding:clamp(16px,4vw,20px)}
 		@media(max-width:420px){header,footer{padding:16px}main{padding:12px}}
+	
+		/* Animation layer */
+		@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+		article{animation:fadeUp .7s ease both}
+		section{animation:fadeUp .7s ease .15s both}
+		@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 	</style>
 </head>
 <body>

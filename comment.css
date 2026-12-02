@@ -49,3 +49,22 @@ footer{padding:26px 0 0;text-align:center;background:#fff}
   hr{width:150px}
   .comment-box,.comment-box1,.comment-form{width:calc(100% - 24px)}
 }
+
+/* Animation layer */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+header{animation:fadeIn .5s ease both}
+footer{animation:fadeIn .7s ease both}
+.nav-links a{transition:background .25s ease,color .25s ease,transform .25s ease}
+.nav-links a:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#h1{animation:fadeUp .6s ease both}
+.comment-box{animation:fadeUp .7s ease both;transition:transform .3s ease,box-shadow .3s ease}
+.comment-box1{animation:fadeUp .7s ease .12s both;transition:transform .3s ease,box-shadow .3s ease}
+.comment-box:hover,.comment-box1:hover{transform:translateY(-4px);box-shadow:8px 10px 18px rgba(0,0,0,.45)}
+.comment-form{animation:fadeUp .7s ease .2s both}
+.comment-form input,.comment-form textarea{transition:border-color .25s ease,box-shadow .25s ease}
+.comment-form input:focus,.comment-form textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.comment-form button{transition:background .25s ease,color .25s ease,transform .25s ease}
+.comment-form button:hover{transform:translateY(-2px)}

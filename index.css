@@ -23,3 +23,19 @@ footer p{margin:6px 0}
 @media(max-width:700px){header{padding:14px 16px}.menu-btn{display:block}nav{display:none;position:absolute;top:calc(100% + 8px);right:16px;background:#111;padding:16px;border-radius:12px;flex-direction:column;align-items:flex-start;min-width:180px;box-shadow:0 16px 36px rgba(0,0,0,.25)}nav.open{display:flex}nav a{color:#fff;width:100%}.hero,.hero-content{min-height:72svh}.hero-btn{width:min(320px,100%)}}
 @media(max-width:420px){.logo{font-size:19px}.hero-content{padding:18px}.hero-content h1{font-size:32px}.hero-btn{font-size:16px;padding:12px 20px}footer{padding:22px 12px}}
 @media(min-width:1400px){.hero-content h1{font-size:76px}}
+
+/* Animation layer */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+header{animation:fadeIn .5s ease both}
+footer{animation:fadeIn .7s ease both}
+.nav-links a{transition:background .25s ease,color .25s ease,transform .25s ease}
+.nav-links a:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero-content h1{animation:fadeUp .8s ease both}
+.hero-content p{animation:fadeUp .8s ease .15s both}
+.hero-btn{animation:fadeUp .8s ease .3s both;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.hero-btn:hover{transform:translateY(-3px) scale(1.03)}
+nav a{transition:color .25s ease,transform .25s ease}
+nav a:hover{transform:translateY(-2px)}

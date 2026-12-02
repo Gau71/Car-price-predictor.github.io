@@ -12,6 +12,11 @@
         .slideshow-container{width:min(1000px,100%);margin:0 auto;padding:12px}
         .mySlides img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block}
         .text{text-align:center;font-size:clamp(18px,4vw,28px);padding:12px}
+    
+        /* Animation layer */
+        @keyframes fadeSlide{from{opacity:.35}to{opacity:1}}
+        .fade{animation:fadeSlide 1s ease both}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
     </style>
 
 </head>
