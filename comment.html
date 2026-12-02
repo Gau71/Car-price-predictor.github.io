@@ -7,40 +7,23 @@
 	<title>Car Price Predictions</title>
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="comment.css">
-    <script src='https://kit.fontawesome.com/a076d05399.js'></script>
       
 </head>
 <body>
     <header>
-        <li>
-            <h2>Car Price Predictor
-                <hr>
-                </h3>
-        </li>
-        <div class="nav-links" id="navLinks">
-            <i class="fa fa-times" onclick="hideMenu()" id="hid"></i>
-        <li>
-            <ul>
-                <a href="index.html">Home</a>
-            </ul>
-            <ul>
-                <a href="ab.html">About</a>
-            </ul>
-            <ul>
-                <a href="contact.html">Contact</a>
-            </ul>
-
-            <ul>
-                <a href="sevices.html">Services</a>
-            </ul>
-            <ul>
-                <a href="comment.html">Blogs</a>
-            </ul>
-
-
-        </li>
+        <div class="logo">
+            <h2>Car Price Predictor</h2>
+            <hr>
         </div>
-        <i class="fa fa-bars" onclick="showMenu()" id="sho"></i>
+        <nav class="nav-links" id="navLinks" aria-label="Main menu">
+            <button type="button" id="hid" onclick="hideMenu()" aria-label="Close menu">&times;</button>
+            <a href="index.html">Home</a>
+            <a href="ab.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="sevices.html">Services</a>
+            <a href="comment.html">Blogs</a>
+        </nav>
+        <button type="button" id="sho" onclick="showMenu()" aria-label="Open menu">&#9776;</button>
     </header>
 	<h1 id="h1"> Comments</h1>
 	<div class="comment-box">
@@ -88,11 +71,11 @@
      
         var navLinks = document.getElementById("navLinks");
         function showMenu() {
-            navLinks.style.left = "0";
+            navLinks.classList.add("open");
         }
         var navLinks = document.getElementById("navLinks");
         function hideMenu() {
-            navLinks.style.left = "-200px";
+            navLinks.classList.remove("open");
         }
     </script>
 </body>
