@@ -22,15 +22,15 @@
             <a href="index.html">Home</a>
             <a href="ab.html">About</a>
             <a href="contact.html">Contact</a>
-            <a href="sevices.html">Services</a>
+            <a href="sevices.html" class="active">Services</a>
             <a href="comment.html">Blogs</a>
         </nav>
-        <button type="button" id="sho" onclick="showMenu()" aria-label="Open menu">&#9776;</button>
+        <button type="button" id="sho" onclick="showMenu()" aria-expanded="false" aria-label="Open menu">&#9776;</button>
     </header>
     <main>
         <div class="im">
-            <div id="section1">
-                <img src="k.jpg" alt="" id="hg">
+            <div class="section1">
+                <img src="k.jpg" alt="Car data collection and analysis">
             </div>
 
             <section>
@@ -50,14 +50,14 @@
                     car. Whether you're looking for a quick estimate or a detailed analysis of car prices, our custom
                     models can provide you with the insights you need to make informed decisions.</p>
             </section>
-            <div id="section1">
-                <img src="s.png" alt="" id="hg">
+            <div class="section1">
+                <img src="s.png" alt="Custom car price prediction model">
             </div>
 
         </div>
         <div class="im">
-            <div id="section1">
-                <img src="n.png" alt="" id="hg">
+            <div class="section1">
+                <img src="n.png" alt="Consulting and support services">
             </div>
             <section>
                 <h1>Consulting and Support Services</h1>
@@ -84,11 +84,11 @@
 
         var navLinks = document.getElementById("navLinks");
         function showMenu() {
-            navLinks.classList.add("open");
+            navLinks.classList.add("open"); document.getElementById("sho").setAttribute("aria-expanded", "true");
         }
         var navLinks = document.getElementById("navLinks");
         function hideMenu() {
-            navLinks.classList.remove("open");
+            navLinks.classList.remove("open"); document.getElementById("sho").setAttribute("aria-expanded", "false");
         }
     </script>
 </body>

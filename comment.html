@@ -21,26 +21,40 @@
             <a href="ab.html">About</a>
             <a href="contact.html">Contact</a>
             <a href="sevices.html">Services</a>
-            <a href="comment.html">Blogs</a>
+            <a href="comment.html" class="active">Blogs</a>
         </nav>
-        <button type="button" id="sho" onclick="showMenu()" aria-label="Open menu">&#9776;</button>
+        <button type="button" id="sho" onclick="showMenu()" aria-expanded="false" aria-label="Open menu">&#9776;</button>
     </header>
 	<h1 id="h1"> Comments</h1>
+	<p class="blog-link">Read our blog: <a href="blog.html">5 Predictions for Car Prices in 2023</a></p>
 	<div class="comment-box">
-		<h4>John Doe</h4>
+		<h4>Amit Verma</h4>
 		<p><span>Commented on:</span> 5 Predictions for Car Prices in 2023</p>
-		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod quam at urna sagittis auctor. Vivamus non nunc vel est fermentum interdum. Nam vehicula, ipsum at pharetra tincidunt, lacus risus convallis nibh, vel aliquet libero ex eu sapien.</p>
+		<p>I checked the price of my 2019 car before selling it. The estimate was very close to the offers I received from buyers, so it helped me decide the right price.</p>
 	</div>
-	
+
 	<div class="comment-box1">
-		<h4>Jane Smith</h4>
+		<h4>Priya Singh</h4>
 		<p><span>Commented on:</span> 5 Predictions for Car Prices in 2023</p>
-		<p>Nullam nec arcu ut velit lacinia pulvinar. In hac habitasse platea dictumst. Sed tempus justo sed libero vulputate, vel vestibulum nulla feugiat. Nullam auctor magna risus, at elementum nisi feugiat sit amet.</p>
+		<p>The website is simple to use. I entered my car details and got the estimated price in a few seconds. It is very helpful for first-time car buyers.</p>
 	</div>
-	
+
+	<div class="comment-box">
+		<h4>Rahul Kumar</h4>
+		<p><span>Commented on:</span> 5 Predictions for Car Prices in 2023</p>
+		<p>I was planning to buy a used car and wanted to know if the seller's price was fair. This predictor gave me a good idea of the market value.</p>
+	</div>
+
+	<div class="comment-box1">
+		<h4>Sneha Patel</h4>
+		<p><span>Commented on:</span> 5 Predictions for Car Prices in 2023</p>
+		<p>Nice and clean website. The price estimate looks practical, and the contact option makes it easy to ask questions.</p>
+	</div>
+
 	<div class="comment-form">
 		<h4>Leave a Comment</h4>
-		<form>
+		<form action="https://formspree.io/f/mppdvanp" method="POST">
+			<input type="hidden" name="_subject" value="Car Price Predictor Comment">
 			<label for="name">Name:</label>
 			<input type="text" id="name" name="name" required>
 			
@@ -71,11 +85,11 @@
      
         var navLinks = document.getElementById("navLinks");
         function showMenu() {
-            navLinks.classList.add("open");
+            navLinks.classList.add("open"); document.getElementById("sho").setAttribute("aria-expanded", "true");
         }
         var navLinks = document.getElementById("navLinks");
         function hideMenu() {
-            navLinks.classList.remove("open");
+            navLinks.classList.remove("open"); document.getElementById("sho").setAttribute("aria-expanded", "false");
         }
     </script>
 </body>

@@ -17,8 +17,8 @@ main{width:min(1200px,100%);margin:0 auto;padding:clamp(18px,4vw,36px) clamp(14p
 section{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);border-radius:24px;color:#000;font-size:16px;padding:clamp(20px,3vw,30px);text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:0}
 section:hover{color:#fff;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 section h1{font-size:clamp(22px,2.6vw,29px);line-height:1.3;margin:0 0 14px}
-#section1{background:#fff;color:#000;padding:0;min-width:0;display:grid;place-items:center}
-#section1 img{width:100%;height:100%;max-height:360px;object-fit:cover;border-radius:18px}
+.section1{background:#fff;color:#000;padding:0;min-width:0;display:grid;place-items:center}
+.section1 img{width:100%;height:100%;max-height:360px;object-fit:cover;border-radius:18px}
 p{margin:0;font-size:clamp(15px,1.8vw,19px);line-height:1.6;overflow-wrap:anywhere}
 footer{padding:26px 0 0;text-align:center;background:#fff}
 .name{margin:0 16px 10px;color:#777}
@@ -28,7 +28,7 @@ footer{padding:26px 0 0;text-align:center;background:#fff}
 .copy{margin:16px 0 0;background:#000;color:#fff;text-align:center;font-size:clamp(13px,2vw,19px);line-height:1.5;padding:14px 16px}
 @media(max-width:860px){
   .im{grid-template-columns:1fr}
-  #section1 img{max-height:300px}
+  .section1 img{max-height:300px}
 }
 @media(max-width:760px){
   header{padding:14px 16px;flex-wrap:nowrap}
@@ -44,7 +44,7 @@ footer{padding:26px 0 0;text-align:center;background:#fff}
   .logo h2,header h2{font-size:20px}
   hr{width:150px}
   section{border-radius:18px}
-  #section1 img{border-radius:14px}
+  .section1 img{border-radius:14px}
 }
 
 /* Animation layer */
@@ -61,6 +61,11 @@ footer{animation:fadeIn .7s ease both}
 .im:nth-child(3){animation-delay:.24s}
 section{transition:transform .3s ease,background .3s ease,color .3s ease,box-shadow .3s ease}
 section:hover{transform:translateY(-5px)}
-#section1{overflow:hidden;border-radius:18px}
-#section1 img{transition:transform .5s ease}
-#section1:hover img{transform:scale(1.05)}
+.section1{overflow:hidden;border-radius:18px}
+.section1 img{transition:transform .5s ease}
+.section1:hover img{transform:scale(1.05)}
+
+/* Polish layer */
+.nav-links a.active{background:#000;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0284c7;outline-offset:2px}
+@media(max-width:760px){.nav-links a.active{background:#fff;color:#000}}

@@ -21,11 +21,11 @@
             <button type="button" id="hid" onclick="hideMenu()" aria-label="Close menu">&times;</button>
             <a href="index.html">Home</a>
             <a href="ab.html">About</a>
-            <a href="contact.html">Contact</a>
+            <a href="contact.html" class="active">Contact</a>
             <a href="sevices.html">Services</a>
             <a href="comment.html">Blogs</a>
         </nav>
-        <button type="button" id="sho" onclick="showMenu()" aria-label="Open menu">&#9776;</button>
+        <button type="button" id="sho" onclick="showMenu()" aria-expanded="false" aria-label="Open menu">&#9776;</button>
     </header>
     <div id="box">
 	<div class="container">
@@ -33,25 +33,25 @@
 		<form action="https://formspree.io/f/mppdvanp" method="POST">
 			<input type="hidden" name="_subject" value="Car Price Predictor Contact">
 			<!-- <label for="name">Name</label> -->
-			<input type="text" id="name" name="name" placeholder="Your name.." required>
+			<input type="text" id="name" name="name" placeholder="Your name.." aria-label="Your name" required>
 
 			<!-- <label for="email">Email</label> -->
-			<input type="email" id="email" name="email" placeholder="Your email.." required>
+			<input type="email" id="email" name="email" placeholder="Your email.." aria-label="Your email" required>
 
 			<!-- <label for="message">Message</label> -->
-			<textarea id="message" name="message" placeholder="Write something.." required></textarea>
+			<textarea id="message" name="message" placeholder="Write something.." aria-label="Your message" required></textarea>
 
 			<input type="submit" value="Submit">
 		</form>
 		<div class="social-icons">
-			<a href="mailto:gautamsahu4511@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
 			<a href="https://www.instagram.com/igautamsahu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
 			<a href="https://www.linkedin.com/in/gautam-sahu-8b93ba229" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
 			<a href="https://github.com/Gau71" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+			<a href="mailto:gautamsahu4511@gmail.com" aria-label="Gmail"><img src="https://cdn.simpleicons.org/gmail/ffffff" alt="Gmail"></a>
 		</div>
 	</div>
     <div id="para">
-    <p >Thank you for your interest in our car price prediction service! If you have any questions or feedback, please don't hesitate to contact us using the form below.
+    <p >Thank you for your interest in our car price prediction service! If you have any questions or feedback, please don't hesitate to contact us using the form on this page.
         <br>Our team of experienced data scientists and machine learning experts are dedicated to providing accurate and reliable car price predictions.
     </p>
     <div class="contact-links">
@@ -83,11 +83,11 @@
      
         var navLinks = document.getElementById("navLinks");
         function showMenu() {
-            navLinks.classList.add("open");
+            navLinks.classList.add("open"); document.getElementById("sho").setAttribute("aria-expanded", "true");
         }
         var navLinks = document.getElementById("navLinks");
         function hideMenu() {
-            navLinks.classList.remove("open");
+            navLinks.classList.remove("open"); document.getElementById("sho").setAttribute("aria-expanded", "false");
         }
     </script>
 </body>

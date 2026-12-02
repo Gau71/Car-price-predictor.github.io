@@ -39,3 +39,7 @@ footer{animation:fadeIn .7s ease both}
 .hero-btn:hover{transform:translateY(-3px) scale(1.03)}
 nav a{transition:color .25s ease,transform .25s ease}
 nav a:hover{transform:translateY(-2px)}
+
+/* Polish layer */
+nav a.active{color:#0284c7;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0284c7;outline-offset:2px}

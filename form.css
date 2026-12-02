@@ -1,5 +1,5 @@
 *{box-sizing:border-box;margin:0;font-family:Arial,sans-serif}
-body{min-height:100svh;background:linear-gradient(rgba(15,23,42,.55),rgba(15,23,42,.55)),url('pexels-photo-733745 (1).jpeg') center/cover fixed;color:#111;overflow-x:hidden}
+body{min-height:100svh;background:linear-gradient(rgba(15,23,42,.55),rgba(15,23,42,.55)),url('pexels-car.jpeg') center/cover fixed;color:#111;overflow-x:hidden}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(16px,6vw,72px);background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.08)}
 .logo{color:#111;text-decoration:none;font-size:clamp(20px,3vw,26px);font-weight:700;white-space:nowrap}
 nav{display:flex;gap:clamp(12px,2.5vw,26px);flex-wrap:wrap;align-items:center}
@@ -35,3 +35,7 @@ button:hover{transform:translateY(-2px)}
 .result{animation:fadeIn .6s ease both}
 nav a{transition:color .25s ease,transform .25s ease}
 nav a:hover{transform:translateY(-2px)}
+
+/* Polish layer */
+nav a.active{color:#0284c7;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0284c7;outline-offset:2px}
